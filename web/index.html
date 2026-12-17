@@ -1,0 +1,95 @@
+<!doctype html>
+<html lang="ja" data-runtime="browser">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>新しい将棋</title>
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="style.css">
+  <script type="module" src="shogi.js"></script>
+</head>
+<body>
+  <header class="masthead">
+    <a class="brand" href="../" aria-label="将棋の一覧に戻る"><span class="crest" aria-hidden="true">王</span><h1>新しい将棋</h1><span id="back-label">一覧へ</span></a>
+    <span class="engine-name" id="engine-name">読み込み中</span>
+  </header>
+  <main class="layout">
+    <section class="playing-area" aria-label="対局盤">
+      <div id="top-hand" class="hand"></div>
+      <div class="board-frame">
+        <div class="files" id="files" aria-hidden="true"></div>
+        <div class="squares" id="board" role="group" aria-label="将棋盤"></div>
+        <div class="ranks" id="ranks" aria-hidden="true"></div>
+      </div>
+      <div id="bottom-hand" class="hand"></div>
+    </section>
+    <aside class="sidebar" aria-label="対局設定と棋譜">
+      <section class="panel match">
+        <div class="panel-title"><h2>対局</h2><span id="move-count">0 手</span></div>
+        <p id="status" class="status" role="status">盤面を読み込んでいます</p>
+        <p id="star-rule" class="rule-description" hidden>双方の桂馬2枚が「星」に。途中の駒を飛び越え、縦横ちょうど2マス先に着地します。敵陣でも星のままです。</p>
+        <p id="forest-rule" class="rule-description" hidden>３五・５五・７五が森。飛・角・香などの長い利きは森まで届きます。森に入った駒は、次の手で先へ進めます。</p>
+        <p id="tide-rule" class="rule-description" hidden>双方の５筋の歩が「舟」に。舟は縦横１マス、５段目の潮目では横に２マスまで進めます。途中に駒があればそこで止まります。</p>
+        <p id="shield-rule" class="rule-description" hidden>双方の金将１枚が「盾」に。盾は縦横１マス、自玉の周囲８マスにいると斜め前にも１マス動けます。</p>
+        <p id="kintsugi-rule" class="rule-description" hidden>銀の成り先は全か横銀。全は金と同じ動きです。横銀は前に１マス、横へは何マスでも進み、途中の駒で止まります。</p>
+        <p id="gear-rule" class="rule-description" hidden>双方の５筋の歩が「歯車」に。打つときに向きを選びます。向いた先か、その左右に１マス動けます。</p>
+        <p id="lantern-rule" class="rule-description" hidden>自分の駒の利きに入った相手駒だけが見えます。持ち駒は見えている空きマスへ。相手の玉を取ると勝ちです。</p>
+        <p id="engine-stats" class="engine-stats" hidden></p>
+        <p id="error" class="error" role="alert" hidden></p>
+        <div class="settings">
+          <label id="mode-label" class="mode-setting" hidden>対局ルール<select id="mode"></select></label>
+          <label>手番<select id="side">
+            <option value="0">先手で指す</option>
+            <option value="1">後手で指す</option>
+            <option value="local">二人で指す</option>
+          </select></label>
+          <label>AIの思考時間<select id="preset">
+            <option value="quick">早指し · 約0.35秒</option>
+            <option value="standard" selected>標準 · 約1.5秒</option>
+            <option value="deep">じっくり · 約5秒</option>
+          </select></label>
+        </div>
+        <button id="new-game" class="primary" type="button">新しい対局</button>
+        <button id="retry" class="primary" type="button" hidden>AIの手を再試行</button>
+        <div class="actions">
+          <label class="toggle"><input id="show-attacks" type="checkbox"> 駒の利きを表示</label>
+          <button id="declare" type="button" hidden>入玉宣言</button>
+          <button id="resign" type="button">投了</button>
+        </div>
+      </section>
+      <section class="panel record">
+        <div class="panel-title"><h2>棋譜</h2></div>
+        <div id="replay" class="replay" hidden>
+          <div class="replay-header"><h3>盤面の再生</h3><span id="replay-count" role="status"></span></div>
+          <div class="replay-controls" aria-label="再生の操作" role="group">
+            <button id="replay-first" type="button">初手前</button>
+            <button id="replay-prev" type="button">前へ</button>
+            <button id="replay-next" type="button">次へ</button>
+            <button id="replay-last" type="button">最終手</button>
+            <button id="replay-play" type="button">自動再生</button>
+          </div>
+          <button id="resume" class="primary" type="button" aria-describedby="resume-note">この局面から再開</button>
+          <p id="resume-note">再開すると、この局面より後の指し手が消えます。</p>
+        </div>
+        <p id="empty-record" class="empty">指し手がここに表示されます。</p>
+        <ol id="record" aria-label="指し手の一覧"></ol>
+      </section>
+    </aside>
+  </main>
+  <dialog id="move-choice-dialog" aria-labelledby="move-choice-title">
+    <form method="dialog">
+      <h2 id="move-choice-title">駒を成りますか？</h2>
+      <div id="move-choice-options" class="dialog-buttons"></div>
+    </form>
+  </dialog>
+  <dialog id="resign-dialog">
+    <form method="dialog">
+      <h2>投了しますか？</h2>
+      <div class="dialog-buttons">
+        <button value="cancel" autofocus>対局を続ける</button>
+        <button class="primary" value="resign">投了する</button>
+      </div>
+    </form>
+  </dialog>
+</body>
+</html>

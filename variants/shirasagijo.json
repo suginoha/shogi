@@ -1,0 +1,10 @@
+{
+  "pieces": {
+    "D": {
+      "name": "盾",
+      "steps": [[0, -1], [0, 1], [-1, 0], [1, 0]],
+      "king_adjacent_steps": [[-1, -1], [1, -1]]
+    }
+  },
+  "start_sfen": "lnsgkdsnl/1r5b1/ppppppppp/9/9/9/PPPPPPPPP/1B5R1/LNSDKGSNL b - 1"
+}

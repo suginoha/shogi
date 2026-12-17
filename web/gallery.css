@@ -1,0 +1,25 @@
+.masthead, main { max-width: 1240px; margin: auto; }
+main { padding: 0 24px 48px; }
+a { color: inherit; text-decoration: none; }
+.masthead a { font-size: .85rem; }
+h1, h2, h3 { font-family: "Yu Mincho", "Noto Serif CJK JP", serif; }
+h2 { margin: 32px 0 24px; letter-spacing: .16em; font-size: clamp(1.5rem, 3vw, 2.1rem); }
+nav { display: grid; grid-template-columns: repeat(12, 1fr); gap: 32px 22px; }
+nav a { grid-column: span 3; border-bottom: 1px solid var(--edge); padding-bottom: 16px; }
+nav a:nth-child(-n+3) { grid-column: span 4; }
+img { display: block; width: 100%; aspect-ratio: 3 / 2; object-fit: cover; border-radius: 5px; }
+h3 { font-size: 1.35rem; letter-spacing: .1em; margin: 12px 0 5px; }
+h3::after { content: "→"; float: right; color: var(--green); }
+a:hover h3, .masthead a:hover { color: #94552b; }
+nav a:hover { border-color: currentColor; }
+p { color: var(--muted); font-size: .86rem; line-height: 1.7; }
+@media (max-width: 900px) {
+  nav { grid-template-columns: 1fr 1fr; }
+  nav a, nav a:nth-child(-n+3) { grid-column: span 1; }
+}
+@media (max-width: 530px) {
+  nav { grid-template-columns: 1fr; gap: 22px; }
+  main, .masthead { padding-inline: 16px; }
+  .masthead a { font-size: .75rem; }
+  h2 { margin: 22px 0 16px; }
+}

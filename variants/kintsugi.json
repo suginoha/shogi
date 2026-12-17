@@ -1,0 +1,12 @@
+{
+  "pieces": {
+    "S": {
+      "alternate_promotions": ["+H"]
+    },
+    "+H": {
+      "name": "横",
+      "steps": [[0, -1]],
+      "slides": [[-1, 0], [1, 0]]
+    }
+  }
+}

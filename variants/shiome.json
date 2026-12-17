@@ -1,0 +1,12 @@
+{
+  "pieces": {
+    "F": {
+      "name": "舟",
+      "steps": [[0, -1], [0, 1], [-1, 0], [1, 0]],
+      "rank_slides": [
+        {"rank": 5, "length": 2, "directions": [[-1, 0], [1, 0]]}
+      ]
+    }
+  },
+  "start_sfen": "lnsgkgsnl/1r5b1/ppppfpppp/9/9/9/PPPPFPPPP/1B5R1/LNSGKGSNL b - 1"
+}
